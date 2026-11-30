@@ -70,3 +70,7 @@ docker-compose.yml one service on port 3000
 - Leads are sample data held in memory. Status resets when the app restarts.
 - Speech recognition quality depends on the browser and accent. You can fix the text by typing before sending.
 - Sending still needs one tap in WhatsApp. Fully automatic sending needs the WhatsApp Business API.
+
+## Licence
+
+© 2026 Soundari Ramalingam. **All rights reserved.** This code is public only so it can be viewed and evaluated. It may not be copied, reused or redistributed without written permission. See [LICENSE](LICENSE).
