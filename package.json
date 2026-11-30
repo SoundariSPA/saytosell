@@ -1,0 +1,14 @@
+{
+  "name": "bolreply",
+  "version": "0.1.0",
+  "description": "Voice-first WhatsApp replies to leads for Indian small businesses",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0"
+  },
+  "license": "MIT"
+}

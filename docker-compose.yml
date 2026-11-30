@@ -1,0 +1,12 @@
+services:
+  bolreply:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      # All optional. The app starts and works without any of them.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      BUSINESS_NAME: ${BUSINESS_NAME:-Sri Lakshmi Properties}
+      OWNER_NAME: ${OWNER_NAME:-Soundari}
+      PORT: 3000
+    restart: unless-stopped

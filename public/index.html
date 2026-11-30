@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BolReply — speak your reply</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">🎙️ <b>BolReply</b> <span>Speak. Reply. Close the lead.</span></div>
+    <div id="mode" class="pill">checking…</div>
+  </header>
+
+  <main>
+    <section class="inbox">
+      <h2>New leads</h2>
+      <ul id="leads"></ul>
+    </section>
+
+    <section class="work" id="work">
+      <p class="empty">← Pick a lead to reply</p>
+    </section>
+  </main>
+
+  <template id="workTpl">
+    <div class="lead-card">
+      <h3 data-f="name"></h3>
+      <p class="meta"><span data-f="source"></span> · <span data-f="interest"></span> · <span data-f="time"></span></p>
+      <blockquote data-f="message"></blockquote>
+      <button class="ghost" id="hear">🔊 Read it to me</button>
+    </div>
+
+    <div class="step">
+      <label>1. Speak your reply in
+        <select id="inLang">
+          <option value="en-IN">English (India)</option>
+          <option value="hi-IN">हिंदी</option>
+          <option value="ta-IN">தமிழ்</option>
+        </select>
+      </label>
+      <button id="mic" class="mic">🎙️ Tap and speak</button>
+      <textarea id="spoken" rows="3" placeholder="Your words appear here. You can fix them by typing."></textarea>
+      <p id="micNote" class="note"></p>
+    </div>
+
+    <div class="step">
+      <label>2. Make it a WhatsApp message in
+        <select id="outLang">
+          <option value="en-IN">English</option>
+          <option value="hinglish">Hinglish</option>
+          <option value="hi-IN">हिंदी</option>
+          <option value="ta-IN">தமிழ்</option>
+        </select>
+      </label>
+      <button id="make" class="primary">✨ Make reply</button>
+      <textarea id="reply" rows="7" placeholder="Your polished reply appears here."></textarea>
+      <p id="replyMode" class="note"></p>
+    </div>
+
+    <div class="step">
+      <a id="wa" class="wa disabled" target="_blank" rel="noopener">📲 Send on WhatsApp</a>
+    </div>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>
