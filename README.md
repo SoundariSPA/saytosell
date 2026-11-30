@@ -1,12 +1,12 @@
-﻿# 🎙️ SayReply: speak your reply, send it on WhatsApp
+﻿# 🎙️ SayToSell: speak your reply, send it on WhatsApp
 
 **Theme:** Livelihoods and small business · **Wispr x Scaler "Build for Bharat", Round 2**
 
 Small business owners get leads from their website, Instagram and WhatsApp all day.
 They are busy on site, driving or with customers, so typing a proper reply on a phone is slow. Many leads go cold.
 
-**SayReply lets the owner reply by voice.** They tap the mic and speak a reply like a voice note,
-and SayReply turns it into a short, polite WhatsApp message that opens in WhatsApp, ready to send.
+**SayToSell lets the owner reply by voice.** They tap the mic and speak a reply like a voice note,
+and SayToSell turns it into a short, polite WhatsApp message that opens in WhatsApp, ready to send.
 
 We start with **real estate in India**, but the same flow works for any business that sells through enquiries.
 The demo includes leads from these industries:
@@ -24,9 +24,9 @@ With AI mode on, the reply can also be written in Hinglish, Hindi, Tamil, Spanis
 
 ## The core flow (works end to end)
 
-1. Open SayReply and pick a new lead from the inbox. Tap **🔊 Read it to me** to hear the lead's question.
+1. Open SayToSell and pick a new lead from the inbox. Tap **🔊 Read it to me** to hear the lead's question.
 2. Tap **🎙️ Tap and speak** and say your reply, e.g. *"umm price is 85 lakh, parking is included, come Sunday 11 am for site visit"*.
-3. SayReply cleans it up into a WhatsApp message with a greeting, your words and your sign-off.
+3. SayToSell cleans it up into a WhatsApp message with a greeting, your words and your sign-off.
 4. Tap **📲 Send on WhatsApp**. WhatsApp opens with the message filled in for that lead. The lead is marked *replied*.
 
 ## Run it

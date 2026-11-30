@@ -1,4 +1,4 @@
-// SayReply — speak your reply to a lead, send it on WhatsApp.
+// SayToSell — speak your reply to a lead, send it on WhatsApp.
 // Runs with no API keys: without ANTHROPIC_API_KEY it uses a built-in offline formatter.
 import http from "node:http";
 import fs from "node:fs";
@@ -136,5 +136,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`SayReply running on http://localhost:${PORT}  (AI: ${AI_ON ? "on" : "key not set, offline mode"})`);
+  console.log(`SayToSell running on http://localhost:${PORT}  (AI: ${AI_ON ? "on" : "key not set, offline mode"})`);
 });

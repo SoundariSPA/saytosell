@@ -1,4 +1,4 @@
-// SayReply front end: browser speech-to-text (Web Speech API), no keys needed.
+// SayToSell front end: browser speech-to-text (Web Speech API), no keys needed.
 const $ = (s, r = document) => r.querySelector(s);
 let leads = [];
 let current = null;
