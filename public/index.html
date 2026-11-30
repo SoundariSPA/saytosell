@@ -3,18 +3,19 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>BolReply — speak your reply</title>
+  <title>SayReply — speak your reply</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
   <header>
-    <div class="brand">🎙️ <b>BolReply</b> <span>Speak. Reply. Close the lead.</span></div>
+    <div class="brand">🎙️ <b>SayReply</b> <span>Say it. Reply. Close the lead.</span></div>
     <div id="mode" class="pill">checking…</div>
   </header>
 
   <main>
     <section class="inbox">
       <h2>New leads</h2>
+      <div id="filters" class="filters"></div>
       <ul id="leads"></ul>
     </section>
 
@@ -26,6 +27,7 @@
   <template id="workTpl">
     <div class="lead-card">
       <h3 data-f="name"></h3>
+      <p class="meta"><span data-f="industry"></span> · <span data-f="business"></span></p>
       <p class="meta"><span data-f="source"></span> · <span data-f="interest"></span> · <span data-f="time"></span></p>
       <blockquote data-f="message"></blockquote>
       <button class="ghost" id="hear">🔊 Read it to me</button>
@@ -37,6 +39,11 @@
           <option value="en-IN">English (India)</option>
           <option value="hi-IN">हिंदी</option>
           <option value="ta-IN">தமிழ்</option>
+          <option value="en-US">English (US)</option>
+          <option value="es-ES">Español</option>
+          <option value="pt-BR">Português</option>
+          <option value="ar-SA">العربية</option>
+          <option value="id-ID">Bahasa Indonesia</option>
         </select>
       </label>
       <button id="mic" class="mic">🎙️ Tap and speak</button>
@@ -51,8 +58,13 @@
           <option value="hinglish">Hinglish</option>
           <option value="hi-IN">हिंदी</option>
           <option value="ta-IN">தமிழ்</option>
+          <option value="es-ES">Español</option>
+          <option value="pt-BR">Português</option>
+          <option value="ar-SA">العربية</option>
+          <option value="id-ID">Bahasa Indonesia</option>
         </select>
       </label>
+      <p class="note">Translation needs AI mode. Offline mode keeps your own words.</p>
       <button id="make" class="primary">✨ Make reply</button>
       <textarea id="reply" rows="7" placeholder="Your polished reply appears here."></textarea>
       <p id="replyMode" class="note"></p>

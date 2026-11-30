@@ -1,4 +1,4 @@
-// BolReply — speak your reply to a lead, send it on WhatsApp.
+// SayReply — speak your reply to a lead, send it on WhatsApp.
 // Runs with no API keys: without ANTHROPIC_API_KEY it uses a built-in offline formatter.
 import http from "node:http";
 import fs from "node:fs";
@@ -20,6 +20,10 @@ const LANGS = {
   "hi-IN": "Hindi (Devanagari script)",
   "ta-IN": "Tamil (Tamil script)",
   hinglish: "Hinglish (Hindi words in Roman script)",
+  "es-ES": "Spanish",
+  "pt-BR": "Brazilian Portuguese",
+  "ar-SA": "Arabic",
+  "id-ID": "Indonesian",
 };
 
 // ---------- Offline formatter (no key needed) ----------
@@ -31,18 +35,18 @@ function offlineReply(lead, spoken) {
   text = text.charAt(0).toUpperCase() + text.slice(1);
   if (!/[.!?।]$/.test(text)) text += ".";
   const first = lead.name.split(" ")[0];
-  return `Hi ${first} 🙏\n\nThank you for your interest in ${lead.interest}.\n\n${text}\n\n— ${OWNER_NAME}, ${BUSINESS_NAME}`;
+  return `Hi ${first} 🙏\n\nThank you for your interest in ${lead.interest}.\n\n${text}\n\n— ${OWNER_NAME}, ${lead.business || BUSINESS_NAME}`;
 }
 
 // ---------- AI formatter (Claude) ----------
 async function aiReply(lead, spoken, outLang) {
   const system =
-    `You turn a small Indian business owner's spoken, informal voice note into a short, polite WhatsApp reply to a customer lead. ` +
+    `You turn a small business owner's spoken, informal voice note into a short, polite WhatsApp reply to a customer lead. ` +
     `Keep every fact, price, date and promise the owner said; never invent new ones. Remove filler words. ` +
     `Write in ${LANGS[outLang] || "English"}. Start with a warm greeting using the customer's first name, keep it under 80 words, ` +
-    `use at most one emoji, and end with: "— ${OWNER_NAME}, ${BUSINESS_NAME}". Output only the message text.`;
+    `use at most one emoji, and end with: "— ${OWNER_NAME}, ${lead.business || BUSINESS_NAME}". Output only the message text.`;
   const user =
-    `Lead: ${lead.name}, asked about "${lead.interest}" via ${lead.source}. Their message: "${lead.message}".\n` +
+    `Industry: ${lead.industry}. Lead: ${lead.name}, asked about "${lead.interest}" via ${lead.source}. Their message: "${lead.message}".\n` +
     `Owner's voice note (speech-to-text, may have errors): "${spoken}"`;
 
   const response = await client.beta.messages.create({
@@ -132,5 +136,5 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`BolReply running on http://localhost:${PORT}  (AI: ${AI_ON ? "on" : "key not set, offline mode"})`);
+  console.log(`SayReply running on http://localhost:${PORT}  (AI: ${AI_ON ? "on" : "key not set, offline mode"})`);
 });

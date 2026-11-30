@@ -1,7 +1,8 @@
-// BolReply front end: browser speech-to-text (Web Speech API), no keys needed.
+// SayReply front end: browser speech-to-text (Web Speech API), no keys needed.
 const $ = (s, r = document) => r.querySelector(s);
 let leads = [];
 let current = null;
+let industry = "All";
 
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 
@@ -11,13 +12,26 @@ async function init() {
   mode.textContent = status.ai ? "AI on (Claude)" : "AI key not set · offline formatter";
   if (status.ai) mode.classList.add("on");
   leads = await fetch("/api/leads").then((r) => r.json());
+  renderFilters();
   renderLeads();
+}
+
+function renderFilters() {
+  const box = $("#filters");
+  box.innerHTML = "";
+  for (const name of ["All", ...new Set(leads.map((l) => l.industry))]) {
+    const b = document.createElement("button");
+    b.textContent = name;
+    if (name === industry) b.className = "on";
+    b.onclick = () => { industry = name; renderFilters(); renderLeads(); };
+    box.append(b);
+  }
 }
 
 function renderLeads() {
   const ul = $("#leads");
   ul.innerHTML = "";
-  for (const l of leads) {
+  for (const l of leads.filter((x) => industry === "All" || x.industry === industry)) {
     const li = document.createElement("li");
     if (current && current.id === l.id) li.className = "active";
     const badge = document.createElement("span");
@@ -25,6 +39,10 @@ function renderLeads() {
     badge.textContent = l.status;
     const name = document.createElement("b");
     name.textContent = l.name;
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = l.industry;
+    name.append(tag);
     const sm = document.createElement("small");
     sm.textContent = `${l.interest} · ${l.time}`;
     li.append(badge, name, sm);

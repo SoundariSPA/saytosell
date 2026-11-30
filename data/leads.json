@@ -1,35 +1,74 @@
 [
   {
     "id": "L1",
+    "industry": "Real estate",
+    "business": "Sri Lakshmi Properties",
     "name": "Ramesh Kumar",
     "phone": "919876543210",
     "source": "Website popup",
     "interest": "2BHK flat in Anna Nagar",
     "message": "What is the price and is parking included?",
-    "page": "/projects/anna-nagar-2bhk",
     "time": "10 min ago",
     "status": "new"
   },
   {
     "id": "L2",
+    "industry": "Real estate",
+    "business": "Sri Lakshmi Properties",
     "name": "Priya Sharma",
     "phone": "919812345678",
     "source": "WhatsApp click",
     "interest": "Plot near OMR",
     "message": "Can I visit the site this Sunday?",
-    "page": "/plots/omr",
     "time": "35 min ago",
     "status": "new"
   },
   {
     "id": "L3",
-    "name": "Mohammed Irfan",
-    "phone": "919800011122",
-    "source": "Website form",
-    "interest": "Home loan help",
-    "message": "My salary is 45k per month, am I eligible for a loan?",
-    "page": "/home-loans",
+    "industry": "Education",
+    "business": "BrightPath Coaching",
+    "name": "Anita Desai",
+    "phone": "919822233344",
+    "source": "Instagram ad",
+    "interest": "NEET weekend batch",
+    "message": "What are the fees and when does the next batch start?",
+    "time": "50 min ago",
+    "status": "new"
+  },
+  {
+    "id": "L4",
+    "industry": "Healthcare",
+    "business": "CareFirst Dental Clinic",
+    "name": "John Mathew",
+    "phone": "919833344455",
+    "source": "Google Business",
+    "interest": "Teeth cleaning appointment",
+    "message": "Do you have a slot tomorrow evening?",
     "time": "1 hr ago",
+    "status": "new"
+  },
+  {
+    "id": "L5",
+    "industry": "Automotive",
+    "business": "Metro Motors",
+    "name": "Carlos Silva",
+    "phone": "5511988887777",
+    "source": "Website form",
+    "interest": "Used SUV test drive",
+    "message": "Is the 2022 SUV still available? Can I test drive Saturday?",
+    "time": "2 hr ago",
+    "status": "new"
+  },
+  {
+    "id": "L6",
+    "industry": "Travel",
+    "business": "Horizon Holidays",
+    "name": "Aisha Rahman",
+    "phone": "971501234567",
+    "source": "WhatsApp click",
+    "interest": "Kerala 5-day family package",
+    "message": "Price for 2 adults and 2 kids in January?",
+    "time": "3 hr ago",
     "status": "new"
   }
 ]

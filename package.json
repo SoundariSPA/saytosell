@@ -1,7 +1,7 @@
 {
-  "name": "bolreply",
-  "version": "0.1.0",
-  "description": "Voice-first WhatsApp replies to leads for Indian small businesses",
+  "name": "sayreply",
+  "version": "0.2.0",
+  "description": "Voice-first WhatsApp replies to leads for small businesses in any industry",
   "type": "module",
   "main": "server.js",
   "scripts": {
